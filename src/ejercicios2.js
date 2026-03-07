@@ -50,8 +50,7 @@ function calcularDescuento(precio, esMiembro, esFinDeSemana) {
 	} else if (esMiembro || esFinDeSemana) {
 		return precio * 0.85;
 	}
-
-		return precio;
+	return precio;
 }
 
 // Test 4:
@@ -76,8 +75,8 @@ function obtenerDiaSemana(numero) {
 				return "Sabado";
 			case 7:
 				return "Domingo";
-			default:
-				return "Día inválido";
+				default:
+					return "Día inválido";
 	}
 }
 
@@ -90,8 +89,7 @@ function esAnioBisiesto(anio) {
 	// Ejemplos: 2000 → true, 1900 → false, 2024 → true, 2023 → false
 	// Tu código:
 	if (anio % 100 === 0) {
-		return anio % 400 == 0;
-
+		return anio % 400 === 0;
 	}
 	return anio % 4 === 0;
 }
@@ -108,7 +106,7 @@ function validarContraseña(password) {
 	// De lo contrario, devuelve false.
 	// Pista: Usa métodos de string como .length, .includes(), o expresiones regulares simples.
 	// Tu código:
-	if (password.length <= B) return false;
+	if (password.length < 8) return false;
 	if (!/[A-Z])/.test(password)) return false;
 	if (!/[0-9])/.test(password)) return false;
 	return true;
@@ -179,6 +177,8 @@ function calcularPropina(total, porcentaje) {
 	// Ejemplo: calcularPropina(100, 15) → 15.00
 	// Pista: Usa toFixed(2) y luego convierte a número si es necesario.
 	// Tu código:
+
+	
 
 }
 
