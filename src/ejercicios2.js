@@ -109,7 +109,9 @@ function validarContraseña(password) {
 	// Pista: Usa métodos de string como .length, .includes(), o expresiones regulares simples.
 	// Tu código:
 	if (password.length <= B) return false;
-	if (!/{A-Z})
+	if (!/[A-Z])/.test(password)) return false;
+	if (!/[0-9])/.test(password)) return false;
+	return true;
 }
 
 // Test 7:
@@ -122,6 +124,11 @@ function calcularIMC(peso, altura) {
 	// - 25 <= IMC < 30 → "Sobrepeso"
 	// - IMC >= 30 → "Obesidad"
 	// Tu código:
+	const imc = peso / (altura * altura);
+	if (imc < 18.5) return "Bajo peso";
+	if (imc < 25) return "Peso normal";
+	if (imc < 30) return "Sobrepeso";
+	return "Obesidad"
 }
 
 // Test 8:
@@ -130,6 +137,7 @@ function esMultiplo(num1, num2) {
 	// Devuelve true si num1 es múltiplo de num2 o viceversa.
 	// Ejemplo: esMultiplo(10, 5) → true, esMultiplo(7, 3) → false
 	// Tu código:
+	return num1 % num2 === 0 || num2 % num1 === 0;
 }
 
 // Test 9:
@@ -142,6 +150,26 @@ function obtenerEstacion(mes) {
 	// - Septiembre, Octubre, Noviembre → "Otoño"
 	// Si el mes no es válido, devuelve "Mes inválido"
 	// Tu código:
+	switch (mes) {
+		case 12:
+		case 1:
+		case 2:
+			return "Invierno";
+		case 3:
+		case 4:
+		case 5:
+			return "Primavera";
+		case 6:
+		case 7:
+		case 8:
+			return "Verano";
+		case 9:
+		case 10:
+		case 11:
+			return "Otoño";
+		default:
+			return "Mes invalido";
+	}
 }
 
 // Test 10:
@@ -151,6 +179,7 @@ function calcularPropina(total, porcentaje) {
 	// Ejemplo: calcularPropina(100, 15) → 15.00
 	// Pista: Usa toFixed(2) y luego convierte a número si es necesario.
 	// Tu código:
+
 }
 
 // ██████  STRINGS Y VALIDACIONES ████████████████████████
@@ -193,6 +222,10 @@ function sumarHasta(limite) {
 	// Ejemplo: sumarHasta(5) → 1+2+3+4+5 = 15
 	// Usa un bucle for o while.
 	// Tu código:
+	let suma = 0;
+	for (let i = 1; i <= limite; i++) {
+		suma += i;
+	}
 }
 
 // Test 15:
@@ -202,6 +235,11 @@ function obtenerParesHasta(limite) {
 	// Ejemplo: obtenerParesHasta(10) → [0, 2, 4, 6, 8, 10]
 	// Usa un bucle for o while.
 	// Tu código:
+	const pares = [];
+	for (let i = 0; i <= limite; i += 2) {
+		pares.push(i);
+	}
+	return pares; 
 }
 
 // Test 16:
@@ -212,6 +250,12 @@ function factorial(n) {
 	// Nota: factorial(0) = 1 por definición.
 	// Usa un bucle for o while.
 	// Tu código:
+	if (n === 0 || n === 1) return 1;
+	let resultado = 1;
+	for (let i = 2; i <= n; i++) {
+		resultado += i;
+	}
+	return resultado;
 }
 
 // Test 17:
